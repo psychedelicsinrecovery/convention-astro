@@ -17,7 +17,7 @@ const tiles = [
 
 <Base
   title={`Convention Gallery · ${convention.title} · PIR®`}
-  description="The fellowship's shared photo album from the Inaugural PIR® Convention — Denver, October 2026. Browse, remember, and add your own photos."
+  description="A preview of the fellowship's photo album from the Inaugural PIR® Convention — Denver, October 2026 — beside its story, with the way to the full album and to adding your own photos."
   active="gallery"
 >
   <div class="pir-conv">
@@ -26,8 +26,9 @@ const tiles = [
         <span class="kicker"><i class="ph-fill ph-image"></i> Shared with consent</span>
         <h1>The Convention Gallery</h1>
         <p class="lede">
-          The fellowship's photos from Denver — browsable, downloadable, and cared for. Pick an
-          album below to open it in the lightbox, or wander the moments in the marquee.
+          The fellowship's photos from Denver, previewed beside the convention's story — browsable,
+          downloadable, and cared for. Pick an album below to open it in the lightbox; the full album
+          lives in the fellowship's own gallery.
         </p>
         <div class="wall-chip" id="wall-chip"><i class="ph-fill ph-hand-heart"></i> The albums are gathering</div>
       </div>
@@ -56,7 +57,16 @@ const tiles = [
 
     <section class="band" id="albums">
       <div class="wrap">
-        <div class="band-head"><h2>Choose an album</h2><span class="rule"></span><a href={galleryApp}>The full gallery ↗</a></div>
+        <div class="band-head"><h2>Choose an album</h2><span class="rule"></span></div>
+        <!-- One way to the full album. This page previews it beside the story; the album's own page in the
+             gallery is the whole of it. Both read the same photos.json, so they always agree. -->
+        <div class="full-album">
+          <p>
+            <b>This is a preview.</b> The full album has its sections, a page of its own and the circle. It
+            lives in the fellowship's gallery, and both read the same list of photos, so they always agree.
+          </p>
+          <a class="btn primary" href={FULL_ALBUM}><i class="ph-fill ph-images"></i> See the full album</a>
+        </div>
         <p class="lede" style="font-size:0.9rem">
           Pick an album — the wall above hands you here — and wander its photos as thumbnails;
           click any photo to open the lightbox with arrows, captions, and downloads.
@@ -70,13 +80,12 @@ const tiles = [
       <div class="wrap">
         <div class="gallery-hero">
           <a class="gallery-frame" href={FULL_ALBUM} style="min-height:280px;display:block;text-decoration:none">
-            <img src="/convention-astro/gallery-preview.jpg" alt="Cover of the Inaugural PIR® Convention photo album" loading="lazy" onerror="this.onerror=null;this.src='/convention-astro/favicon.svg';this.style.objectFit='contain';this.style.background='radial-gradient(60% 60% at 70% 100%, rgba(167,139,250,.18), transparent 70%)'" />
+            <img src="/convention-astro/gallery-preview.jpg" alt="Cover of the Inaugural PIR® Convention photo album: opens the full album" loading="lazy" onerror="this.onerror=null;this.src='/convention-astro/favicon.svg';this.style.objectFit='contain';this.style.background='radial-gradient(60% 60% at 70% 100%, rgba(167,139,250,.18), transparent 70%)'" />
           </a>
           <div class="gallery-side">
-            <a class="btn primary" href={FULL_ALBUM}><i class="ph-fill ph-image"></i> See the full album</a>
-            <a class="btn" href={galleryApp + "walkthrough.html"}><i class="ph-fill ph-map-trifold"></i> Add your photos — the walkthrough</a>
+            <a class="btn primary" href={galleryApp + "walkthrough.html"}><i class="ph-fill ph-map-trifold"></i> Add your photos — the walkthrough</a>
             <a class="btn" href={driveHref} target="_blank" rel="noopener"><i class="ph-fill ph-upload-simple"></i> Upload to the Drive folder</a>
-            <a class="btn" href={galleryApp}><i class="ph-fill ph-images"></i> The fellowship's gallery</a>
+            <a class="btn" href={galleryApp}><i class="ph-fill ph-images"></i> Every album in the fellowship's gallery</a>
             <p class="consent">{convention.photosNote}</p>
           </div>
         </div>
@@ -221,6 +230,11 @@ const tiles = [
     // ---- The album switcher: tabs pick an album, the stage previews it, thumbs open the lightbox ----
     // (is:inline scripts cannot see frontmatter consts, so the manifest URL is inline here.)
     var ALBUMS = [];
+    // The same gate as the gallery's own page: a photo shows only with a recorded yes (who confirmed it, and the day).
+    function hasYes(p) {
+      return !!(p && !p.hidden && p.consent && typeof p.consent === "object" &&
+        String(p.consent.confirmedBy || "").trim() && /^\d{4}-\d{2}-\d{2}$/.test(String(p.consent.on || "")));
+    }
     function selectAlbum(id, scrollTo) {
       var a = ALBUMS.filter(function (x) { return x.id === id; })[0] || ALBUMS[0];
       if (!a) return;
@@ -269,7 +283,8 @@ const tiles = [
     fetch("https://psychedelicsinrecovery.github.io/gallery/photos.json")
       .then(function (r) { if (!r.ok) throw new Error("no manifest"); return r.json(); })
       .then(function (data) {
-        ALBUMS = (data.albums || []).filter(function (a) { return !a.hidden; });
+        ALBUMS = (data.albums || []).filter(function (a) { return !a.hidden; })
+          .map(function (a) { var b = {}; for (var k in a) b[k] = a[k]; b.photos = (a.photos || []).filter(hasYes); return b; });
         var tabs = document.getElementById("album-tabs");
         if (!ALBUMS.length) { tabs.innerHTML = ""; document.getElementById("album-stage").innerHTML = '<p class="lede">The albums are still being gathered — check back soon.</p>'; return; }
         tabs.innerHTML = ALBUMS.map(function (a) {

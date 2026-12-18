@@ -90,6 +90,12 @@ html { scroll-padding-top: 5.5rem; }
 .pir-conv .hero-gallery .conv-tile figcaption { color: #3d3428; background: none; }
 .pir-conv .wall-chip { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.7rem auto 0; font-size: 0.8rem; font-weight: 700; color: #e8b45a; border: 1px solid rgba(232, 180, 90, 0.35); background: rgba(232, 180, 90, 0.08); border-radius: 999px; padding: 0.35rem 0.85rem; }
 
+/* ---- One way to the full album: this page previews it, the gallery holds the whole of it ---- */
+.pir-conv .full-album { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem; margin: 0 0 1.1rem; padding: 0.95rem 1.15rem; border: 1px solid var(--cv-line); border-radius: 16px; background: color-mix(in srgb, var(--cv-gold, #e8b45a) 7%, transparent); }
+.pir-conv .full-album p { flex: 1 1 22rem; margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--cv-muted); }
+.pir-conv .full-album p b { color: var(--cv-ink); }
+.pir-conv .full-album .btn { flex: 0 0 auto; }
+
 /* ---- The album switcher: tabs pick, the stage previews, thumbs open the lightbox ---- */
 .pir-conv .album-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0.6rem 0 1rem; }
 .pir-conv .album-tab { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.85rem; font-weight: 700; color: #f3eee4; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 0.5rem 0.95rem; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
