@@ -31,7 +31,7 @@ its own (`public/convention.css`), and its own navbar and footer through the kit
 ## What lives here
 
 - **Overview** — the story of the Inaugural Convention (Denver, October 8-11, 2026): what happened, the four days, and cross-links to everything on the WordPress site.
-- **Gallery** — the bridge to the fellowship's photos ([Pixieset album](https://pir68.pixieset.com/psychedelicsinrecoverytminauguralconventiondenver2026/) today, [our own gallery](https://github.com/psychedelicsinrecovery/gallery) as it fills).
+- **Gallery** — the bridge to the fellowship's photos: a preview of the convention's album beside its story, and [the full album](https://psychedelicsinrecovery.github.io/gallery/?album=convention-2026) in [our own gallery](https://github.com/psychedelicsinrecovery/gallery).
 - **Events** — past and upcoming gatherings; a record that grows as the fellowship does.
 
 All facts live in one file — `src/data/convention.ts` — so every page tells the same story, and

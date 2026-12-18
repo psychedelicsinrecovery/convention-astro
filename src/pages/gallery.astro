@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { convention, links } from "../data/convention";
+import { convention, FULL_ALBUM } from "../data/convention";
 const galleryApp = "https://psychedelicsinrecovery.github.io/gallery/";
 const driveHref = "https://drive.google.com/drive/folders/1zUL1fHkDIWJLKrtHzfFToceFoFl-PiTu?usp=sharing";
 // The marquee hangs a wall of moments; each tile carries the album it belongs to,
@@ -69,11 +69,11 @@ const tiles = [
     <section class="band">
       <div class="wrap">
         <div class="gallery-hero">
-          <a class="gallery-frame" href={links.pixieset.href} target="_blank" rel="noopener" style="min-height:280px;display:block;text-decoration:none">
+          <a class="gallery-frame" href={FULL_ALBUM} style="min-height:280px;display:block;text-decoration:none">
             <img src="/convention-astro/gallery-preview.jpg" alt="Cover of the Inaugural PIR® Convention photo album" loading="lazy" onerror="this.onerror=null;this.src='/convention-astro/favicon.svg';this.style.objectFit='contain';this.style.background='radial-gradient(60% 60% at 70% 100%, rgba(167,139,250,.18), transparent 70%)'" />
           </a>
           <div class="gallery-side">
-            <a class="btn primary" href={links.pixieset.href} target="_blank" rel="noopener"><i class="ph-fill ph-image"></i> Open the Pixieset album</a>
+            <a class="btn primary" href={FULL_ALBUM}><i class="ph-fill ph-image"></i> See the full album</a>
             <a class="btn" href={galleryApp + "walkthrough.html"}><i class="ph-fill ph-map-trifold"></i> Add your photos — the walkthrough</a>
             <a class="btn" href={driveHref} target="_blank" rel="noopener"><i class="ph-fill ph-upload-simple"></i> Upload to the Drive folder</a>
             <a class="btn" href={galleryApp}><i class="ph-fill ph-images"></i> The fellowship's gallery</a>
@@ -90,7 +90,7 @@ const tiles = [
           <article class="hl">
             <i class="ph-fill ph-chat-circle-dots"></i>
             <h3>A WhatsApp request went rogue</h3>
-            <p>It began as a simple favor: put Anne R.'s Pixieset album on gallery.psychedelicsinrecovery.org — without sharing a single password. One thread later, the whole thing had grown legs.</p>
+            <p>It began as a simple favor: give the convention's photos a home, starting from the album its keeper first shared. One thread later, the whole thing had grown legs.</p>
           </article>
           <article class="hl">
             <i class="ph-fill ph-google-photos-logo"></i>
@@ -248,8 +248,7 @@ const tiles = [
         }, 0);
       } else {
         var acts = "";
-        if (a.pixieset) acts += '<a class="s-primary" href="' + esc(a.pixieset) + '" target="_blank" rel="noopener"><i class="ph-fill ph-image"></i> See it on Pixieset as it gathers</a>';
-        acts += '<a href="https://psychedelicsinrecovery.github.io/gallery/walkthrough.html"><i class="ph-fill ph-hand-heart"></i> Add your photos</a>';
+        acts += '<a class="s-primary" href="https://psychedelicsinrecovery.github.io/gallery/walkthrough.html"><i class="ph-fill ph-hand-heart"></i> Add your photos</a>';
         if (a.astro) acts += '<a href="' + esc(a.astro) + '"><i class="ph-fill ph-confetti"></i> Its story site</a>';
         body = '<div class="stage-empty"><i class="ph-fill ph-camera" style="font-size:1.6rem;color:#e8b45a"></i>' +
           "<h3>The first photos are on their way</h3><p>The fellowship is gathering this album now — be among the first to add yours.</p>" +
