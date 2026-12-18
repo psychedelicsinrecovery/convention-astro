@@ -13,8 +13,9 @@ export const SITE = "https://www.psychedelicsinrecovery.org";
 export const SERVICE = "https://service.psychedelicsinrecovery.org";
 export const HUB = "https://psychedelicsinrecovery.github.io";
 export const GALLERY_REPO = HUB + "/gallery";
-export const PIXIESET =
-  "https://pir68.pixieset.com/psychedelicsinrecoverytminauguralconventiondenver2026/";
+// The convention's full album: its own page in the fellowship's gallery. This site's gallery page previews the
+// same album, read from the same photos.json.
+export const FULL_ALBUM = GALLERY_REPO + "/?album=convention-2026";
 
 // The 2026 recordings: one raster per session, drawn in Anne's pixel-art style
 // (sunset over the mountains, the eye-in-diamond). The playlist link is a
@@ -36,7 +37,7 @@ export const convention = {
     "Ten years of PIR®: the fellowship's first gathering, held in its anniversary year.",
   tagline: "Integrating psychedelics into recovery — together, in person at last.",
   photosNote:
-    "Photos are shared with the fellowship's consent. If you object to a photo being published, contact Anne R. and it will be removed immediately.",
+    "Photos are shared with the fellowship's consent: each one is shown only once its yes is recorded. Anyone in a photo can ask for it to be taken down, and no reason is needed: type /techcom in PIR®'s Discord, open an issue on the gallery's GitHub, or tell a trusted servant.",
 };
 
 // The four days, as they actually ran. PDF programs are the canonical detail; these cards link to them.
@@ -132,7 +133,7 @@ export const links = {
   liveStream: { href: SITE + "/convention-live-stream/", label: "Live Stream", note: "Streaming schedule and the recorded sessions" },
   virtualPass: { href: SITE + "/product/pir-2026-convention-virtual-pass/", label: "Virtual Pass", note: "The at-home pass for the main sessions" },
   committee: { href: SERVICE + "/convention-committee/", label: "Convention Committee", note: "The trusted servants who built this" },
-  pixieset: { href: PIXIESET, label: "Convention Photo Gallery", note: "The fellowship's shared album (Pixieset)" },
+  album: { href: FULL_ALBUM, label: "The Convention Album", note: "The full album, in the fellowship's own gallery" },
   youtube: { href: "https://www.youtube.com/@Psychedelicsinrecovery", label: "PIR® on YouTube", note: "Recorded sessions and more" },
   astrolog: { href: HUB + "/changelog-astro-public/", label: "The PIR® AstroLog", note: "The fellowship's public changelog" },
   donate: { href: SITE + "/7th-tradition/", label: "7th Tradition", note: "Keep the fellowship self-supporting" },

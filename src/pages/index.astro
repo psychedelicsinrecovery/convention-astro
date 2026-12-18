@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { convention, days, highlights, links, ytVideos } from "../data/convention";
 
-const wayCards = [links.landing, links.schedule, links.liveStream, links.pixieset, links.committee, links.astrolog];
+const wayCards = [links.landing, links.schedule, links.liveStream, links.album, links.committee, links.astrolog];
 ---
 
 <Base
@@ -100,7 +100,7 @@ const wayCards = [links.landing, links.schedule, links.liveStream, links.pixiese
         <div class="ways">
           {wayCards.map((w) => (
             <a class="way" href={w.href} target="_blank" rel="noopener">
-              <i class={w.label.includes("Gallery") ? "ph-fill ph-image" : w.label.includes("Stream") ? "ph-fill ph-video-camera" : w.label.includes("Schedule") ? "ph-fill ph-list-checks" : w.label.includes("Committee") ? "ph-fill ph-hand-heart" : w.label.includes("AstroLog") ? "ph-fill ph-clock-counter-clockwise" : "ph-fill ph-globe"}></i>
+              <i class={w.label.includes("Gallery") || w.label.includes("Album") ? "ph-fill ph-image" : w.label.includes("Stream") ? "ph-fill ph-video-camera" : w.label.includes("Schedule") ? "ph-fill ph-list-checks" : w.label.includes("Committee") ? "ph-fill ph-hand-heart" : w.label.includes("AstroLog") ? "ph-fill ph-clock-counter-clockwise" : "ph-fill ph-globe"}></i>
               <span class="w-label">{w.label}</span>
               <span class="w-note">{w.note}</span>
             </a>

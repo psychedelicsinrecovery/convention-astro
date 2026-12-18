@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { convention, links } from "../data/convention";
+import { convention, FULL_ALBUM } from "../data/convention";
 const galleryApp = "https://psychedelicsinrecovery.github.io/gallery/";
 const driveHref = "https://drive.google.com/drive/folders/1zUL1fHkDIWJLKrtHzfFToceFoFl-PiTu?usp=sharing";
 // The marquee hangs a wall of moments; each tile carries the album it belongs to,
@@ -17,7 +17,7 @@ const tiles = [
 
 <Base
   title={`Convention Gallery · ${convention.title} · PIR®`}
-  description="The fellowship's shared photo album from the Inaugural PIR® Convention — Denver, October 2026. Browse, remember, and add your own photos."
+  description="A preview of the fellowship's photo album from the Inaugural PIR® Convention — Denver, October 2026 — beside its story, with the way to the full album and to adding your own photos."
   active="gallery"
 >
   <div class="pir-conv">
@@ -26,8 +26,9 @@ const tiles = [
         <span class="kicker"><i class="ph-fill ph-image"></i> Shared with consent</span>
         <h1>The Convention Gallery</h1>
         <p class="lede">
-          The fellowship's photos from Denver — browsable, downloadable, and cared for. Pick an
-          album below to open it in the lightbox, or wander the moments in the marquee.
+          The fellowship's photos from Denver, previewed beside the convention's story — browsable,
+          downloadable, and cared for. Pick an album below to open it in the lightbox; the full album
+          lives in the fellowship's own gallery.
         </p>
         <div class="wall-chip" id="wall-chip"><i class="ph-fill ph-hand-heart"></i> The albums are gathering</div>
       </div>
@@ -56,7 +57,16 @@ const tiles = [
 
     <section class="band" id="albums">
       <div class="wrap">
-        <div class="band-head"><h2>Choose an album</h2><span class="rule"></span><a href={galleryApp}>The full gallery ↗</a></div>
+        <div class="band-head"><h2>Choose an album</h2><span class="rule"></span></div>
+        <!-- One way to the full album. This page previews it beside the story; the album's own page in the
+             gallery is the whole of it. Both read the same photos.json, so they always agree. -->
+        <div class="full-album">
+          <p>
+            <b>This is a preview.</b> The full album has its sections, a page of its own and the circle. It
+            lives in the fellowship's gallery, and both read the same list of photos, so they always agree.
+          </p>
+          <a class="btn primary" href={FULL_ALBUM}><i class="ph-fill ph-images"></i> See the full album</a>
+        </div>
         <p class="lede" style="font-size:0.9rem">
           Pick an album — the wall above hands you here — and wander its photos as thumbnails;
           click any photo to open the lightbox with arrows, captions, and downloads.
@@ -69,14 +79,13 @@ const tiles = [
     <section class="band">
       <div class="wrap">
         <div class="gallery-hero">
-          <a class="gallery-frame" href={links.pixieset.href} target="_blank" rel="noopener" style="min-height:280px;display:block;text-decoration:none">
-            <img src="/convention-astro/gallery-preview.jpg" alt="Cover of the Inaugural PIR® Convention photo album" loading="lazy" onerror="this.onerror=null;this.src='/convention-astro/favicon.svg';this.style.objectFit='contain';this.style.background='radial-gradient(60% 60% at 70% 100%, rgba(167,139,250,.18), transparent 70%)'" />
+          <a class="gallery-frame" href={FULL_ALBUM} style="min-height:280px;display:block;text-decoration:none">
+            <img src="/convention-astro/gallery-preview.jpg" alt="Cover of the Inaugural PIR® Convention photo album: opens the full album" loading="lazy" onerror="this.onerror=null;this.src='/convention-astro/favicon.svg';this.style.objectFit='contain';this.style.background='radial-gradient(60% 60% at 70% 100%, rgba(167,139,250,.18), transparent 70%)'" />
           </a>
           <div class="gallery-side">
-            <a class="btn primary" href={links.pixieset.href} target="_blank" rel="noopener"><i class="ph-fill ph-image"></i> Open the Pixieset album</a>
-            <a class="btn" href={galleryApp + "walkthrough.html"}><i class="ph-fill ph-map-trifold"></i> Add your photos — the walkthrough</a>
+            <a class="btn primary" href={galleryApp + "walkthrough.html"}><i class="ph-fill ph-map-trifold"></i> Add your photos — the walkthrough</a>
             <a class="btn" href={driveHref} target="_blank" rel="noopener"><i class="ph-fill ph-upload-simple"></i> Upload to the Drive folder</a>
-            <a class="btn" href={galleryApp}><i class="ph-fill ph-images"></i> The fellowship's gallery</a>
+            <a class="btn" href={galleryApp}><i class="ph-fill ph-images"></i> Every album in the fellowship's gallery</a>
             <p class="consent">{convention.photosNote}</p>
           </div>
         </div>
@@ -90,7 +99,7 @@ const tiles = [
           <article class="hl">
             <i class="ph-fill ph-chat-circle-dots"></i>
             <h3>A WhatsApp request went rogue</h3>
-            <p>It began as a simple favor: put Anne R.'s Pixieset album on gallery.psychedelicsinrecovery.org — without sharing a single password. One thread later, the whole thing had grown legs.</p>
+            <p>It began as a simple favor: give the convention's photos a home, starting from the album its keeper first shared. One thread later, the whole thing had grown legs.</p>
           </article>
           <article class="hl">
             <i class="ph-fill ph-google-photos-logo"></i>
@@ -115,7 +124,7 @@ const tiles = [
       <a class="dl" id="lb-dl" href="#" download target="_blank" rel="noopener"><i class="ph-fill ph-download-simple"></i> Download</a>
       <button class="x" id="lb-x" aria-label="Close"><i class="ph-fill ph-x"></i> Close</button>
     </div>
-    <div class="stage">
+    <div class="conv-stage">
       <button class="arrow prev" id="lb-prev" aria-label="Previous photo"><i class="ph-fill ph-caret-left"></i></button>
       <img id="lb-img" alt="" />
       <button class="arrow next" id="lb-next" aria-label="Next photo"><i class="ph-fill ph-caret-right"></i></button>
@@ -190,6 +199,9 @@ const tiles = [
     var PHOTOS = [], CUR = 0;
     var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"),
         lbCap = document.getElementById("lb-cap"), lbDl = document.getElementById("lb-dl");
+    // The viewer is written inside <main>, whose own stacking layer sits under the header and the dock:
+    // hang it straight on <body> so its top bar (count, Download, Close) is never covered.
+    document.body.appendChild(lb);
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function lbOpen(list, i) {
       PHOTOS = list; CUR = Math.max(0, Math.min(list.length - 1, i));
@@ -218,6 +230,11 @@ const tiles = [
     // ---- The album switcher: tabs pick an album, the stage previews it, thumbs open the lightbox ----
     // (is:inline scripts cannot see frontmatter consts, so the manifest URL is inline here.)
     var ALBUMS = [];
+    // The same gate as the gallery's own page: a photo shows only with a recorded yes (who confirmed it, and the day).
+    function hasYes(p) {
+      return !!(p && !p.hidden && p.consent && typeof p.consent === "object" &&
+        String(p.consent.confirmedBy || "").trim() && /^\d{4}-\d{2}-\d{2}$/.test(String(p.consent.on || "")));
+    }
     function selectAlbum(id, scrollTo) {
       var a = ALBUMS.filter(function (x) { return x.id === id; })[0] || ALBUMS[0];
       if (!a) return;
@@ -245,8 +262,7 @@ const tiles = [
         }, 0);
       } else {
         var acts = "";
-        if (a.pixieset) acts += '<a class="s-primary" href="' + esc(a.pixieset) + '" target="_blank" rel="noopener"><i class="ph-fill ph-image"></i> See it on Pixieset as it gathers</a>';
-        acts += '<a href="https://psychedelicsinrecovery.github.io/gallery/walkthrough.html"><i class="ph-fill ph-hand-heart"></i> Add your photos</a>';
+        acts += '<a class="s-primary" href="https://psychedelicsinrecovery.github.io/gallery/walkthrough.html"><i class="ph-fill ph-hand-heart"></i> Add your photos</a>';
         if (a.astro) acts += '<a href="' + esc(a.astro) + '"><i class="ph-fill ph-confetti"></i> Its story site</a>';
         body = '<div class="stage-empty"><i class="ph-fill ph-camera" style="font-size:1.6rem;color:#e8b45a"></i>' +
           "<h3>The first photos are on their way</h3><p>The fellowship is gathering this album now — be among the first to add yours.</p>" +
@@ -267,7 +283,8 @@ const tiles = [
     fetch("https://psychedelicsinrecovery.github.io/gallery/photos.json")
       .then(function (r) { if (!r.ok) throw new Error("no manifest"); return r.json(); })
       .then(function (data) {
-        ALBUMS = (data.albums || []).filter(function (a) { return !a.hidden; });
+        ALBUMS = (data.albums || []).filter(function (a) { return !a.hidden; })
+          .map(function (a) { var b = {}; for (var k in a) b[k] = a[k]; b.photos = (a.photos || []).filter(hasYes); return b; });
         var tabs = document.getElementById("album-tabs");
         if (!ALBUMS.length) { tabs.innerHTML = ""; document.getElementById("album-stage").innerHTML = '<p class="lede">The albums are still being gathered — check back soon.</p>'; return; }
         tabs.innerHTML = ALBUMS.map(function (a) {
