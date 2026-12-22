@@ -1,8 +1,8 @@
 # 🖼️ assets - the Convention raster shelf
 
 This folder is the one home for artwork and rasters made for the Convention suite
-(marquee tiles, session thumbnails, ceremony art). Anne's pixel-art rasters live here -
-the sunset-over-the-mountains series with the eye-in-diamond, drawn in her style.
+(marquee tiles, session thumbnails, ceremony art). The pixel-art rasters live here -
+the sunset-over-the-mountains series with the eye-in-diamond, in the pixel-art style Littlebird first drew and the fellowship's trusted servants chose to keep.
 
 **Heads-up, dear reader:** GitHub Pages for this site only publishes what the Astro
 build puts in `public/`, so a file parked here is a *shelf* copy - it is kept in the

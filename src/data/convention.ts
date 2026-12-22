@@ -1,4 +1,5 @@
-// The 2026 recording rasters, drawn in Anne's pixel-art style. The shelf copies live
+// The 2026 recording rasters, in the pixel-art style Littlebird first drew and the fellowship's trusted servants chose to keep.
+// The shelf copies live
 // in /assets (repo root, for the fellowship to browse); these imports pick them up at
 // build time and emit optimized hashed copies.
 import ytOpening from "../../assets/images_2026-10-19_12.22AM/generated_c7d13309-13e4-43ee-9790-f802edebfb58.png?url";
@@ -17,7 +18,7 @@ export const GALLERY_REPO = HUB + "/gallery";
 // same album, read from the same photos.json.
 export const FULL_ALBUM = GALLERY_REPO + "/?album=convention-2026";
 
-// The 2026 recordings: one raster per session, drawn in Anne's pixel-art style
+// The 2026 recordings: one raster per session, in the pixel-art style the trusted servants chose to keep
 // (sunset over the mountains, the eye-in-diamond). The playlist link is a
 // placeholder until the Convention playlist lands - it points at the channel.
 export const ytPlaylist = "https://www.youtube.com/@Psychedelicsinrecovery";
@@ -47,7 +48,7 @@ export const days = [
     date: "October 8",
     label: "Arrivals & evening dinners",
     summary:
-      "The fellowship arrives in Denver. Two welcome dinners hosted by trusted servants: Boulder (Avanti Food & Beverage, hosted by Anne R.) and Denver (Denver Milk Market, hosted by Kevin F.).",
+      "The fellowship arrives in Denver. Two welcome dinners hosted by trusted servants: Boulder (Avanti Food & Beverage) and Denver (Denver Milk Market).",
     pdf: {
       href: SERVICE + "/wp-content/uploads/2026/10/PIR_Offsite_Agenda_All_Days_-1.pdf",
       label: "Off-site agenda (all days) · PDF",
